@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scene Clipper</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <header>
+      <div class="logo">🎬</div>
+      <div>
+        <h1>Scene Clipper</h1>
+        <p>넷플릭스 · 티빙 명장면 저장</p>
+      </div>
+    </header>
+
+    <div id="page-status" class="status-card">페이지 확인 중...</div>
+
+    <div class="timer" id="timer">00:00</div>
+
+    <button id="record-btn" class="primary-btn" disabled>● 녹화 시작</button>
+
+    <section class="guide">
+      <h2>사용 방법</h2>
+      <ol>
+        <li>넷플릭스 또는 티빙에서 영상을 재생합니다.</li>
+        <li>명장면 직전에 <strong>넷플릭스 전체화면</strong>을 켜면 더 깔끔하게 저장됩니다.</li>
+        <li>브라우저 상단 <strong>🎬 확장 아이콘</strong>을 클릭합니다.</li>
+        <li>명장면 직전에 <strong>녹화 시작</strong>을 누릅니다.</li>
+        <li>장면이 끝나면 <strong>녹화 중지</strong>를 누릅니다.</li>
+        <li>MP4 변환 후 <strong>저장 위치 선택</strong> 창이 뜹니다.</li>
+        <li>최소 <strong>3초 이상</strong> 녹화해 주세요.</li>
+      </ol>
+    </section>
+
+    <p class="note">
+      DRM 보호 영상은 직접 추출할 수 없어, 재생 화면을 탭 캡처로 녹화합니다.
+      개인 감상용으로만 사용해 주세요.
+    </p>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

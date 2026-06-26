@@ -1,0 +1,141 @@
+#scene-clipper-panel {
+  position: fixed;
+  right: 24px;
+  bottom: 96px;
+  z-index: 2147483646;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #fff;
+  user-select: none;
+}
+
+#scene-clipper-panel.sc-dragging {
+  opacity: 0.92;
+}
+
+#scene-clipper-panel .sc-toggle {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e50914, #b20710);
+  color: #fff;
+  font-size: 18px;
+  cursor: grab;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+#scene-clipper-panel .sc-body {
+  min-width: 180px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(18, 18, 18, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+#scene-clipper-panel .sc-body.sc-collapsed {
+  display: none;
+}
+
+#scene-clipper-panel.sc-recording .sc-toggle {
+  animation: sc-pulse 1.2s infinite;
+}
+
+#scene-clipper-panel .sc-title {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+#scene-clipper-panel .sc-status {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 4px;
+}
+
+#scene-clipper-panel.sc-recording .sc-status {
+  color: #ff6b6b;
+}
+
+#scene-clipper-panel .sc-timer {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 12px;
+}
+
+#scene-clipper-panel .sc-record-btn {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #e50914;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+#scene-clipper-panel .sc-record-btn:hover {
+  transform: translateY(-1px);
+  background: #f40612;
+}
+
+#scene-clipper-panel .sc-record-btn.sc-stop {
+  background: #444;
+}
+
+#scene-clipper-panel .sc-record-btn.sc-stop:hover {
+  background: #555;
+}
+
+#scene-clipper-panel .sc-hint {
+  margin-top: 8px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.45);
+  text-align: center;
+}
+
+.sc-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 32px;
+  transform: translateX(-50%) translateY(12px);
+  z-index: 2147483647;
+  max-width: min(90vw, 420px);
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: rgba(20, 20, 20, 0.95);
+  color: #fff;
+  font-size: 13px;
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.sc-toast-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.sc-toast-success {
+  border-left: 4px solid #2ecc71;
+}
+
+.sc-toast-error {
+  border-left: 4px solid #e74c3c;
+}
+
+.sc-toast-info {
+  border-left: 4px solid #3498db;
+}
+
+@keyframes sc-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(229, 9, 20, 0.55); }
+  50% { box-shadow: 0 0 0 10px rgba(229, 9, 20, 0); }
+}
